@@ -15,11 +15,7 @@ description: Pixel-by-pixel visual comparison of a reference image against your 
 
 ## Setup (once)
 
-```bash
-pip install pillow
-```
-
-Pillow is the only dependency. Run the script with Python 3.8+.
+Pillow is the only dependency; run the script with Python 3.8+. If `pixcheck.py` says Pillow is missing, run the installer in this folder (`bash install.sh`, or `.\install.ps1` in Windows PowerShell), or `pip install pillow`. When the system Python refuses pip installs, the installer creates a private `.venv` here, and `pixcheck.py` switches to it automatically.
 
 ## Workflow
 

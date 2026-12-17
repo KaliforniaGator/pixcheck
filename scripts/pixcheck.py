@@ -28,7 +28,16 @@ import sys
 try:
     from PIL import Image, ImageChops, ImageDraw
 except ImportError:  # pragma: no cover
-    sys.stderr.write("pixcheck needs Pillow. Install it with:  pip install pillow\n")
+    # The installer may have put Pillow in a private .venv next to scripts/; re-run with that Python.
+    import subprocess
+    _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for _py in (os.path.join(_root, ".venv", "bin", "python"),
+                os.path.join(_root, ".venv", "Scripts", "python.exe")):
+        if os.path.isfile(_py) and not os.environ.get("PIXCHECK_REEXEC"):
+            os.environ["PIXCHECK_REEXEC"] = "1"
+            sys.exit(subprocess.call([_py, os.path.abspath(__file__)] + sys.argv[1:]))
+    sys.stderr.write("pixcheck needs Pillow. Run the installer (install.sh / install.ps1) "
+                     "or:  pip install pillow\n")
     sys.exit(2)
 
 __version__ = "1.0.0"

@@ -20,12 +20,29 @@ Point your agent at this repo and say:
 
 The agent reads [`SKILL.md`](SKILL.md) for instructions.
 
-### Install as a Claude Code skill
+## Install
+
+One command installs the skill into `~/.claude/skills/pixcheck`, sets up Pillow, and runs a self-test. You only need Python 3.8+.
+
+**macOS / Linux / Windows (Git Bash or WSL)**
 
 ```bash
-git clone https://github.com/KaliforniaGator/pixcheck ~/.claude/skills/pixcheck
-pip install pillow
+curl -fsSL https://raw.githubusercontent.com/KaliforniaGator/pixcheck/main/install.sh | bash
 ```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/KaliforniaGator/pixcheck/main/install.ps1 | iex
+```
+
+Options: `--project` (`-Project`) installs into `./.claude/skills/pixcheck` for the current project only, `--dir PATH` (`-Dir PATH`) installs anywhere else, and `--uninstall` (`-Uninstall`) removes it. Run the same command again to update.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/KaliforniaGator/pixcheck/main/install.sh | bash -s -- --project
+```
+
+If your Python refuses `pip install` (Homebrew, Debian and Ubuntu do), the installer puts Pillow in a private `.venv` inside the skill folder, and `pixcheck.py` uses it automatically.
 
 ## See it work
 
