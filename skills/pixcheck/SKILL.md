@@ -63,3 +63,13 @@ Pillow is the only dependency; run the script with Python 3.8+. If `pixcheck.py`
 - Transparency counts: two pixels with the same colour but different alpha are not identical.
 
 Don't claim a match the numbers don't support. Report the verdict and percentages as the script printed them.
+
+## Related skills
+
+pixcheck answers "are the pixels the same?". When they aren't, these say what kind of difference it is:
+
+- **layoutcheck**: which elements moved, resized, went missing or appeared.
+- **huecheck**: which colours changed, by how much (Delta E), with hex values.
+- **brightnesscheck**: which areas are brighter or darker, and global exposure/contrast.
+- **contrastcheck**: whether text is still readable (WCAG), compared with the reference.
+- **vidcheck**: the same comparison for video and animations, frame by frame.

@@ -31,8 +31,10 @@ except ImportError:  # pragma: no cover
     # The installer may have put Pillow in a private .venv next to scripts/; re-run with that Python.
     import subprocess
     _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for _py in (os.path.join(_root, ".venv", "bin", "python"),
-                os.path.join(_root, ".venv", "Scripts", "python.exe")):
+    # the installer keeps one .venv for the whole family, in one of the sibling skill folders
+    _roots = [_root] + [os.path.join(os.path.dirname(_root), n) for n in
+                        ("brightnesscheck", "huecheck", "layoutcheck", "contrastcheck", "vidcheck")]
+    for _py in [os.path.join(r, ".venv", p) for r in _roots for p in (os.path.join("bin", "python"), os.path.join("Scripts", "python.exe"))]:
         if os.path.isfile(_py) and not os.environ.get("PIXCHECK_REEXEC"):
             os.environ["PIXCHECK_REEXEC"] = "1"
             sys.exit(subprocess.call([_py, os.path.abspath(__file__)] + sys.argv[1:]))

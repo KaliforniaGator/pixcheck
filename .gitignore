@@ -2,6 +2,13 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.DS_Store
+# tool outputs
 *.diff.png
 *.sheet.png
-.DS_Store
+*.brightness.png
+*.hue.png
+*.layout.png
+*.contrast.png
+*.timeline.png
+*.frame[0-9].png
