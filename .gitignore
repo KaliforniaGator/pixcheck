@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.diff.png
+*.sheet.png
+.DS_Store
