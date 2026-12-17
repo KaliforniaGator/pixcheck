@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>pixcheck</title>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="40" x2="0" y2="392" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C4B5FD"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="90" x2="0" y2="342" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#352A63"/><stop offset="1" stop-color="#0B1430"/></linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4B5FD"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/></linearGradient>
+    <linearGradient id="handleLen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+    <linearGradient id="pxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FEA5B"/><stop offset="1" stop-color="#1DB35E"/></linearGradient>
+    <linearGradient id="pxY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#FDB824"/></linearGradient>
+    <linearGradient id="pxR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FC7D22"/><stop offset="1" stop-color="#FA3F39"/></linearGradient>
+    <clipPath id="lensClip"><circle cx="216" cy="216" r="126"/></clipPath>
+  </defs>
+  <g transform="translate(7 7)">
+  <!-- handle -->
+  <g transform="rotate(-45 392 392)">
+    <rect x="356" y="300" width="72" height="196" rx="36" fill="url(#handleLen)"/>
+    <rect x="356" y="300" width="72" height="196" rx="36" fill="url(#handle)" opacity="0.55"/>
+  </g>
+  <!-- ring -->
+  <circle cx="216" cy="216" r="176" fill="url(#ring)"/>
+  <!-- lens -->
+  <circle cx="216" cy="216" r="126" fill="url(#lens)"/>
+  <g clip-path="url(#lensClip)"><rect x="137" y="137" width="46" height="46" rx="12" fill="url(#pxG)"/><rect x="193" y="137" width="46" height="46" rx="12" fill="url(#pxG)"/><rect x="249" y="137" width="46" height="46" rx="12" fill="url(#pxG)"/><rect x="137" y="193" width="46" height="46" rx="12" fill="url(#pxG)"/><rect x="193" y="193" width="46" height="46" rx="12" fill="url(#pxG)"/><rect x="249" y="193" width="46" height="46" rx="12" fill="url(#pxY)"/><rect x="137" y="249" width="46" height="46" rx="12" fill="url(#pxG)"/><rect x="193" y="249" width="46" height="46" rx="12" fill="url(#pxY)"/><rect x="249" y="249" width="46" height="46" rx="12" fill="url(#pxR)"/></g>
+  
+  <!-- reflection -->
+  <path d="M 81.1 179.8 A 140 140 0 0 1 179.8 81.1" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>
